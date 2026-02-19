@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LED Display Styles */
+.led-text {
+  font-family: 'VT323', 'Share Tech Mono', monospace;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 2px currentColor;
+}
+
+/* LED Colors */
+.led-amber {
+  color: #ffb300;
+  text-shadow: 
+    0 0 5px #ffb300,
+    0 0 10px #ff8c00,
+    0 0 20px #ff6600;
+}
+
+.led-red {
+  color: #ff3333;
+  text-shadow: 
+    0 0 5px #ff3333,
+    0 0 10px #ff0000,
+    0 0 20px #cc0000;
+}
+
+.led-green {
+  color: #33ff33;
+  text-shadow: 
+    0 0 5px #33ff33,
+    0 0 10px #00ff00,
+    0 0 20px #00cc00;
+}
+
+/* LED Glow Effect */
+.led-glow {
+  filter: brightness(1.1);
+}
+
+/* LED Dot Glow */
+.led-dot-glow {
+  box-shadow: 
+    0 0 5px currentColor,
+    0 0 10px currentColor;
+}
+
+/* LED Strip Glow */
+.led-strip-glow {
+  box-shadow: 
+    0 0 10px rgba(255, 180, 0, 0.5),
+    0 0 20px rgba(255, 180, 0, 0.3),
+    0 0 30px rgba(255, 180, 0, 0.2);
+}
+
+/* Marquee Scrolling Animation */
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pulse Bright Animation for Blinking Row */
+@keyframes pulse-bright {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+  50% {
+    opacity: 0.95;
+    filter: brightness(1.5);
+  }
+}
+
+.animate-pulse-bright {
+  animation: pulse-bright 1s ease-in-out infinite;
+}
+
+/* Blinking Animation */
+.led-blink {
+  animation: led-blink 1s ease-in-out infinite;
+}
+
+@keyframes led-blink {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+  50% {
+    opacity: 0.3;
+    filter: brightness(0.5);
+  }
+}
+
+/* Scrolling animation for Hindi train names */
+.hindi-scroll-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.hindi-scroll-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: hindi-scroll 8s linear infinite;
+  color: #33ff33;
+  text-shadow: 
+    0 0 5px #33ff33,
+    0 0 10px #00ff00,
+    0 0 20px #00cc00;
+}
+
+@keyframes hindi-scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Status-specific blinking colors */
+.led-blink-red {
+  animation: led-blink-red 1s ease-in-out infinite;
+  color: #ef4444 !important;
+  text-shadow: 0 0 10px #ef4444, 0 0 20px #ef4444 !important;
+}
+
+@keyframes led-blink-red {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.3);
+    text-shadow: 0 0 15px #ef4444, 0 0 30px #ef4444, 0 0 45px #ef4444;
+  }
+  50% {
+    opacity: 0.4;
+    filter: brightness(0.6);
+    text-shadow: 0 0 5px #ef4444;
+  }
+}
+
+.led-blink-green {
+  animation: led-blink-green 1s ease-in-out infinite;
+  color: #22c55e !important;
+  text-shadow: 0 0 10px #22c55e, 0 0 20px #22c55e !important;
+}
+
+@keyframes led-blink-green {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.3);
+    text-shadow: 0 0 15px #22c55e, 0 0 30px #22c55e, 0 0 45px #22c55e;
+  }
+  50% {
+    opacity: 0.4;
+    filter: brightness(0.6);
+    text-shadow: 0 0 5px #22c55e;
+  }
+}
+
+.led-blink-yellow {
+  animation: led-blink-yellow 1s ease-in-out infinite;
+  color: #eab308 !important;
+  text-shadow: 0 0 10px #eab308, 0 0 20px #eab308 !important;
+}
+
+@keyframes led-blink-yellow {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.3);
+    text-shadow: 0 0 15px #eab308, 0 0 30px #eab308, 0 0 45px #eab308;
+  }
+  50% {
+    opacity: 0.4;
+    filter: brightness(0.6);
+    text-shadow: 0 0 5px #eab308;
+  }
+}
+
+/* LED Board Scanlines Effect */
+.led-board::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.led-board {
+  position: relative;
+}
+
+/* Train row fade-in transition */
+@keyframes train-row-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.train-row {
+  animation: train-row-fade-in 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.train-row:nth-child(1) { animation-delay: 0.1s; }
+.train-row:nth-child(2) { animation-delay: 0.2s; }
+.train-row:nth-child(3) { animation-delay: 0.3s; }
+.train-row:nth-child(4) { animation-delay: 0.4s; }
+.train-row:nth-child(5) { animation-delay: 0.5s; }
+.train-row:nth-child(6) { animation-delay: 0.6s; }
+.train-row:nth-child(7) { animation-delay: 0.7s; }
+.train-row:nth-child(8) { animation-delay: 0.8s; }
+.train-row:nth-child(9) { animation-delay: 0.9s; }
+.train-row:nth-child(10) { animation-delay: 1.0s; }
+
+/* Ticker Animation */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll text animation for long train names */
+@keyframes scroll-text {
+  0%, 10% {
+    transform: translateX(0);
+  }
+  45%, 55% {
+    transform: translateX(calc(-100% + 100vw - 4rem));
+  }
+  90%, 100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-text {
+  animation: scroll-text 8s ease-in-out infinite;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 20 14.3% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 14.3% 4.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14.3% 4.1%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 270 50% 95%;
+    --secondary: 60 4.8% 95.9%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+    --accent: 60 4.8% 95.9%;
+    --accent-foreground: 24 9.8% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 9.1% 97.8%;
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 20 14.3% 4.1%;
+    --radius: 0.45rem;
+    --chart-1: 262 70% 70%;
+    --chart-2: 262 75% 60%;
+    --chart-3: 262 80% 50%;
+    --chart-4: 262 83% 45%;
+    --chart-5: 262 85% 40%;
+    --sidebar: 0 0% 98%;
+    --sidebar-foreground: 20 14.3% 4.1%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 270 50% 95%;
+    --sidebar-accent: 60 4.8% 95.9%;
+    --sidebar-accent-foreground: 24 9.8% 10%;
+    --sidebar-border: 20 5.9% 90%;
+    --sidebar-ring: 20 14.3% 4.1%;
+  }
+
+  .dark {
+    --background: 20 14.3% 4.1%;
+    --foreground: 0 0% 98%;
+    --card: 24 9.8% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 24 9.8% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262 80% 55%;
+    --primary-foreground: 270 50% 95%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 12 6.5% 15.1%;
+    --muted-foreground: 24 5.4% 63.9%;
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72.2% 50.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 100% / 10%;
+    --input: 0 0% 100% / 15%;
+    --ring: 24 5.4% 63.9%;
+    --chart-1: 262 70% 70%;
+    --chart-2: 262 75% 60%;
+    --chart-3: 262 80% 50%;
+    --chart-4: 262 83% 45%;
+    --chart-5: 262 85% 40%;
+    --sidebar: 24 9.8% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 262 75% 60%;
+    --sidebar-primary-foreground: 270 50% 95%;
+    --sidebar-accent: 12 6.5% 15.1%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 100% / 10%;
+    --sidebar-ring: 24 5.4% 63.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter Variable", "Inter", system-ui, sans-serif;
+  }
+
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+}
